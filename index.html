@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrafterTools - All Your Online Tools in One Place</title>
+<meta name="description" content="Free, secure, and browser-based tools for PDF, Images, QR Codes, and everyday productivity.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="about.html" class="logo">
+   <img src="favicon.png" alt="CrafterTools" class="logo-img">
+    <span>Crafter<em>Tools</em></span>
+  </a>
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <nav class="nav" id="nav">
+    <a href="#" class="active">Home</a>
+    <a href="#pdf">Tools</a>
+    <a href="#categories">Categories</a>
+    <a href="#why">About</a>
+    <a href="#footer">Contact</a>
+    <a href="#pdf" class="btn btn-primary btn-sm">Explore Tools</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <span class="badge">✦ 100% Free • No Sign-up • Browser-Based</span>
+  <h1>All Your Online Tools<br>in <span>One Place</span></h1>
+  <p>Free, secure, and browser-based tools for PDF, Images, QR Codes, and everyday productivity.</p>
+  <div class="hero-btns">
+    <a href="#pdf" class="btn btn-primary">Explore Tools →</a>
+    <a href="#categories" class="btn btn-white">Browse Categories</a>
+  </div>
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Search tools... e.g. Compress PDF">
+  </div>
+</section>
+
+<main id="categories">
+  <section class="section" id="pdf">
+    <div class="section-head"><span class="icon red">📄</span><div><h2>PDF Tools</h2><p>Compress, merge, split and convert PDFs in seconds.</p></div></div>
+    <div class="grid" data-tools="pdf"></div>
+    <a class="view-all" href="index.html">View All PDF Tools →</a>
+  </section>
+
+  <section class="section" id="image">
+    <div class="section-head"><span class="icon blue">🖼️</span><div><h2>Image Tools</h2><p>Compress, resize, crop and convert images easily.</p></div></div>
+    <div class="grid" data-tools="image"></div>
+    <a class="view-all" href="index.html">View All Image Tools →</a>
+  </section>
+
+  <section class="section" id="qr">
+    <div class="section-head"><span class="icon violet">▦</span><div><h2>QR Code Tools</h2><p>Create and scan QR codes for anything.</p></div></div>
+    <div class="grid" data-tools="qr"></div>
+    <a class="view-all" href="#">View All QR Tools →</a>
+  </section>
+
+  <section class="section" id="utility">
+    <div class="section-head"><span class="icon green">⚙️</span><div><h2>Utility Tools</h2><p>Handy everyday tools for work and productivity.</p></div></div>
+    <div class="grid" data-tools="utility"></div>
+    <a class="view-all" href="#">View All Utility Tools →</a>
+  </section>
+
+  <section class="section" id="why">
+    <h2 class="center">Why Choose CrafterTools?</h2>
+    <p class="center sub">Built for speed, privacy and simplicity.</p>
+    <div class="grid why-grid">
+      <div class="card"><div class="card-icon">🔒</div><h3>100% Private</h3><p>Files are processed in your browser. Nothing is uploaded.</p></div>
+      <div class="card"><div class="card-icon">⚡</div><h3>Super Fast</h3><p>No waiting, no queues. Get results in seconds.</p></div>
+      <div class="card"><div class="card-icon">💎</div><h3>Completely Free</h3><p>All core tools are free, with no sign-up required.</p></div>
+      <div class="card"><div class="card-icon">📱</div><h3>Works Everywhere</h3><p>Perfect on mobile, tablet and desktop.</p></div>
+    </div>
+  </section>
+
+  <section class="section faq">
+    <h2 class="center">Frequently Asked Questions</h2>
+    <div class="faq-item"><button>Are these tools really free? <span>+</span></button><p>Yes, all tools on CrafterTools are free to use without registration.</p></div>
+    <div class="faq-item"><button>Are my files safe? <span>+</span></button><p>Yes. Most tools run directly in your browser, so your files never leave your device.</p></div>
+    <div class="faq-item"><button>Do I need to install anything? <span>+</span></button><p>No installation needed. Just open a tool and start using it.</p></div>
+  </section>
+</main>
+
+<footer id="footer">
+  <div class="footer-grid">
+    <div><h3>CrafterTools</h3><p>All your online tools in one place. Fast, free and secure.</p></div>
+    <div><h4>PDF Tools</h4><a href="#">Compress PDF</a><a href="#">Merge PDF</a><a href="#">Split PDF</a></div>
+    <div><h4>Image Tools</h4><a href="#">Image Compressor</a><a href="#">Resize Image</a><a href="#">Crop Image</a></div>
+    <div><h4>Company</h4><a href="#why">About</a><a href="#">Contact</a><a href="#">Privacy Policy</a></div>
+  </div>
+  <p class="copyright">© 2026 CrafterTools.Privacy-first</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
