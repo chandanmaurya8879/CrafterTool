@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>free Compress PDF </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pdfcompress.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       AMBIENT BACKGROUND (floating shapes + gradient lighting)
+       ============================================================ -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6C5CE7"/>
+                <stop offset="1" stop-color="#4F46E5"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+            <path d="M14 12h9l5 5v11a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z" fill="#fff" fill-opacity="0.95"/>
+            <path d="M23 12v5h5" stroke="#6C5CE7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 22h8M16 25.5h6" stroke="#6C5CE7" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="logo-text">Crafter<span>Tools</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#tools">Tools</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#home" class="nav-cta">Get Started</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section id="home" class="hero">
+      <div class="container">
+
+        <!-- Hero copy -->
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>100% Browser‑Based · No Uploads to Servers</span>
+          </div>
+          <h1 class="hero-title">
+            Compress PDF<br>
+            <span class="gradient-text">Beautifully.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Reduce PDF size without losing quality. Fast, secure, private,
+            and fully inside your browser  your files never leave your device.
+          </p>
+        </div>
+
+        <!-- Upload area -->
+        <div class="upload-shell" id="uploadShell">
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-glow"></div>
+
+            <!-- Custom upload SVG -->
+            <div class="upload-icon-wrap">
+              <svg class="upload-icon" viewBox="0 0 64 64" fill="none">
+                <defs>
+                  <linearGradient id="upGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/>
+                    <stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="32" cy="32" r="30" fill="url(#upGrad)" fill-opacity="0.08"/>
+                <path d="M32 18v22M32 18l-7 7M32 18l7 7" stroke="url(#upGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 40c-3.3 0-6-2.7-6-6 0-3 2.2-5.5 5.1-5.9C22 24 25.8 21 30.5 21c4.5 0 8.2 2.8 9.3 6.8 3.2.3 5.7 2.9 5.7 6.1 0 3.4-2.8 6.1-6.2 6.1H22z" fill="url(#upGrad)" fill-opacity="0.15" stroke="url(#upGrad)" stroke-width="1.6"/>
+              </svg>
+            </div>
+
+            <p class="upload-title">Drag &amp; drop your PDF here</p>
+            <p class="upload-sub">or</p>
+            <button class="btn btn-primary" id="browseBtn" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Browse Files
+            </button>
+            <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+            <p class="upload-hint">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              PDF only · Max 100MB · Private &amp; secure
+            </p>
+          </div>
+
+          <!-- PDF Preview + Settings (hidden until file selected) -->
+          <div id="previewPanel" class="preview-panel glass hidden">
+            <div class="pdf-info">
+              <div class="pdf-icon-badge">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <defs>
+                    <linearGradient id="pdfGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#6C5CE7"/>
+                      <stop offset="1" stop-color="#4F46E5"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="48" height="48" rx="14" fill="url(#pdfGrad)" fill-opacity="0.12"/>
+                  <path d="M16 12h11l7 7v17a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z" stroke="url(#pdfGrad)" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M27 12v7h7" stroke="url(#pdfGrad)" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M19 26h10M19 30.5h7" stroke="url(#pdfGrad)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="pdf-details">
+                <span class="pdf-name" id="fileName">document.pdf</span>
+                <span class="pdf-meta" id="fileMeta">0 MB · 0 pages</span>
+              </div>
+              <button class="remove-file" id="removeFile" aria-label="Remove file">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Settings -->
+            <div class="settings-grid">
+              <div class="setting">
+                <label for="compressionLevel">Compression Level</label>
+                <div class="select-wrap">
+                  <select id="compressionLevel">
+                    <option value="low">Low — Fastest</option>
+                    <option value="medium" selected>Medium — Recommended</option>
+                    <option value="high">High — Smallest</option>
+                  </select>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="setting">
+                <label for="qualitySlider">Quality <span id="qualityValue">75%</span></label>
+                <div class="range-wrap">
+                  <input type="range" id="qualitySlider" min="10" max="100" value="75" step="5">
+                  <div class="range-track"><div class="range-fill" id="rangeFill"></div></div>
+                </div>
+              </div>
+
+              <div class="setting estimate-setting">
+                <label>Estimated Output</label>
+                <span class="estimate" id="estimatedSize">—</span>
+              </div>
+            </div>
+
+            <button class="btn btn-compress" id="compressBtn" disabled>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 14 10 14 10 20"/>
+                <polyline points="20 10 14 10 14 4"/>
+                <line x1="14" y1="10" x2="21" y2="3"/>
+                <line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              Compress PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Compression Animation Overlay -->
+        <div id="animationOverlay" class="animation-overlay hidden">
+          <div class="animation-stage">
+
+            <!-- 3D Hammer -->
+            <div class="hammer-scene">
+              <div class="hammer-3d" id="hammer">
+                <div class="hammer-head"></div>
+                <div class="hammer-handle"></div>
+              </div>
+              <div class="impact-ring" id="impactRing"></div>
+              <div class="shockwave" id="shockwave"></div>
+              <div class="sparks" id="sparks"></div>
+            </div>
+
+            <!-- PDF being compressed -->
+            <div class="pdf-target">
+              <svg viewBox="0 0 80 100" fill="none">
+                <defs>
+                  <linearGradient id="targetGrad" x1="0" y1="0" x2="80" y2="100" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/>
+                    <stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <path d="M14 8h34l18 18v58a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#fff" stroke="url(#targetGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M48 8v18h18" stroke="url(#targetGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="20" y="42" width="34" height="4" rx="2" fill="url(#targetGrad)" fill-opacity="0.5"/>
+                <rect x="20" y="54" width="26" height="4" rx="2" fill="url(#targetGrad)" fill-opacity="0.35"/>
+                <rect x="20" y="66" width="30" height="4" rx="2" fill="url(#targetGrad)" fill-opacity="0.25"/>
+              </svg>
+            </div>
+
+            <!-- Progress ring -->
+            <div class="progress-ring-wrap">
+              <svg class="progress-ring" width="140" height="140">
+                <circle class="ring-bg" cx="70" cy="70" r="60" stroke-width="6"/>
+                <circle class="ring-fill" id="ringFill" cx="70" cy="70" r="60" stroke-width="6"/>
+              </svg>
+              <div class="progress-text">
+                <span class="progress-percent" id="progressPercent">0%</span>
+                <span class="progress-label">Compressing</span>
+              </div>
+            </div>
+
+            <p class="animation-status" id="animationStatus">Optimizing your PDF…</p>
+          </div>
+        </div>
+
+        <!-- Success Check -->
+        <div id="successCheck" class="success-check hidden">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" fill="#10B981" fill-opacity="0.12"/>
+            <circle cx="32" cy="32" r="24" fill="#10B981"/>
+            <path d="M22 33l7 7 13-14" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultPanel" class="result-panel glass hidden">
+          <div class="result-header">
+            <div class="result-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="22" fill="#10B981" fill-opacity="0.12"/>
+                <circle cx="24" cy="24" r="16" fill="#10B981"/>
+                <path d="M17 25l5 5 9-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="result-title">Compression Complete</h2>
+              <p class="result-sub">Your PDF is ready to download</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-label">Original Size</span>
+              <span class="stat-value" id="originalSize">—</span>
+            </div>
+            <div class="stat stat-highlight">
+              <span class="stat-label">Compressed</span>
+              <span class="stat-value" id="compressedSize">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Saved</span>
+              <span class="stat-value stat-green" id="savedPercent">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Ratio</span>
+              <span class="stat-value" id="compressionRatio">—</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-download" id="downloadBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download Compressed PDF
+            </button>
+            <button class="btn btn-secondary" id="compressAnotherBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+              Compress Another
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FEATURES STRIP
+         ============================================================ -->
+    <section class="features-strip">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 40 40" fill="none">
+                <defs>
+                  <linearGradient id="f1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="40" height="40" rx="12" fill="url(#f1)" fill-opacity="0.1"/>
+                <path d="M20 12l8 4v8c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-8l8-4z" stroke="url(#f1)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M16 20l3 3 6-6" stroke="url(#f1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Bank‑Level Privacy</h4>
+            <p>Files never leave your device. Zero uploads, zero storage.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 40 40" fill="none">
+                <defs>
+                  <linearGradient id="f2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="40" height="40" rx="12" fill="url(#f2)" fill-opacity="0.1"/>
+                <path d="M22 10L14 22h6l-2 8 8-12h-6l2-8z" stroke="url(#f2)" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Lightning Fast</h4>
+            <p>Instant compression right in your browser. No queues.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 40 40" fill="none">
+                <defs>
+                  <linearGradient id="f3" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="40" height="40" rx="12" fill="url(#f3)" fill-opacity="0.1"/>
+                <circle cx="20" cy="20" r="9" stroke="url(#f3)" stroke-width="2"/>
+                <path d="M20 15v5l3 3" stroke="url(#f3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Lossless Quality</h4>
+            <p>Smart algorithms preserve clarity while shrinking size.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HOW IT WORKS
+         ============================================================ -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Simple Process</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-sub">Three effortless steps to a smaller, shareable PDF.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card glass">
+            <div class="step-number">01</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 64 64" fill="none">
+                <defs>
+                  <linearGradient id="s1" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="32" cy="32" r="30" fill="url(#s1)" fill-opacity="0.07"/>
+                <path d="M32 18v22M32 18l-8 8M32 18l8 8" stroke="url(#s1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 42h20" stroke="url(#s1)" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Upload PDF</h3>
+            <p>Drag &amp; drop your file or browse. We accept PDFs up to 100MB.</p>
+          </div>
+
+          <div class="step-card glass">
+            <div class="step-number">02</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 64 64" fill="none">
+                <defs>
+                  <linearGradient id="s2" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="32" cy="32" r="30" fill="url(#s2)" fill-opacity="0.07"/>
+                <path d="M20 24h24M20 32h24M20 40h16" stroke="url(#s2)" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="44" cy="40" r="6" stroke="url(#s2)" stroke-width="2.6"/>
+              </svg>
+            </div>
+            <h3>Smart Compression</h3>
+            <p>Our browser algorithm reduces size while preserving quality.</p>
+          </div>
+
+          <div class="step-card glass">
+            <div class="step-number">03</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 64 64" fill="none">
+                <defs>
+                  <linearGradient id="s3" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="32" cy="32" r="30" fill="url(#s3)" fill-opacity="0.07"/>
+                <path d="M32 20v20M32 40l-8-8M32 40l8-8" stroke="url(#s3)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 46h20" stroke="url(#s3)" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Download Instantly</h3>
+            <p>Get your compressed PDF immediately. No waiting, no uploads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HOW TO USE (5 steps)
+         ============================================================ -->
+    <section id="how-to-use" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Quick Guide</span>
+          <h2 class="section-title">How To Use</h2>
+          <p class="section-sub">Five simple steps to compress your PDF.</p>
+        </div>
+
+        <div class="usage-grid">
+          <div class="usage-card glass">
+            <span class="usage-step">1</span>
+            <h3>Select PDF</h3>
+            <p>Choose or drop your PDF file into the upload area.</p>
+          </div>
+          <div class="usage-card glass">
+            <span class="usage-step">2</span>
+            <h3>Review PDF</h3>
+            <p>Check the file name, size, and total pages.</p>
+          </div>
+          <div class="usage-card glass">
+            <span class="usage-step">3</span>
+            <h3>Compress PDF</h3>
+            <p>Adjust settings and click the compress button.</p>
+          </div>
+          <div class="usage-card glass">
+            <span class="usage-step">4</span>
+            <h3>Check Results</h3>
+            <p>See the size reduction and compression ratio.</p>
+          </div>
+          <div class="usage-card glass">
+            <span class="usage-step">5</span>
+            <h3>Download</h3>
+            <p>Save your compressed PDF instantly to your device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         OTHER TOOLS
+         ============================================================ -->
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Explore More</span>
+          <h2 class="section-title">Other Tools</h2>
+          <p class="section-sub">A complete suite of premium PDF utilities.</p>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t1)" fill-opacity="0.08"/>
+                <path d="M18 16h8l4 4v12a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V18a2 2 0 0 1 2-2z" stroke="url(#t1)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M26 16v4h4" stroke="url(#t1)" stroke-width="2"/>
+                <path d="M30 28h6M30 32h6" stroke="url(#t1)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>Merge PDF</h4>
+            <p>Combine multiple PDFs into one.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t2" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t2)" fill-opacity="0.08"/>
+                <rect x="14" y="14" width="20" height="20" rx="3" stroke="url(#t2)" stroke-width="2"/>
+                <path d="M24 14v20" stroke="url(#t2)" stroke-width="2" stroke-dasharray="2 3"/>
+              </svg>
+            </div>
+            <h4>Split PDF</h4>
+            <p>Split a PDF into separate pages.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t3" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t3)" fill-opacity="0.08"/>
+                <rect x="14" y="16" width="20" height="16" rx="3" stroke="url(#t3)" stroke-width="2"/>
+                <circle cx="20" cy="22" r="2" fill="url(#t3)"/>
+                <path d="M16 30l5-5 4 4 3-3 4 4" stroke="url(#t3)" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Image to PDF</h4>
+            <p>Convert images into a PDF.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t4" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t4)" fill-opacity="0.08"/>
+                <path d="M18 14h10l5 5v14a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z" stroke="url(#t4)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M28 14v5h5" stroke="url(#t4)" stroke-width="2"/>
+                <path d="M20 25h8M20 29h5" stroke="url(#t4)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>PDF to Image</h4>
+            <p>Export PDF pages as images.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t5" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t5)" fill-opacity="0.08"/>
+                <rect x="16" y="22" width="16" height="12" rx="2" stroke="url(#t5)" stroke-width="2"/>
+                <path d="M19 22v-3a5 5 0 0 1 10 0v3" stroke="url(#t5)" stroke-width="2"/>
+                <circle cx="24" cy="28" r="1.6" fill="url(#t5)"/>
+              </svg>
+            </div>
+            <h4>Lock PDF</h4>
+            <p>Add password protection.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t6" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t6)" fill-opacity="0.08"/>
+                <rect x="16" y="22" width="16" height="12" rx="2" stroke="url(#t6)" stroke-width="2"/>
+                <path d="M19 22v-3a5 5 0 0 1 9-3" stroke="url(#t6)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="24" cy="28" r="1.6" fill="url(#t6)"/>
+              </svg>
+            </div>
+            <h4>Unlock PDF</h4>
+            <p>Remove password restrictions.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t7" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t7)" fill-opacity="0.08"/>
+                <path d="M24 14a10 10 0 1 1-9.5 13" stroke="url(#t7)" stroke-width="2" stroke-linecap="round"/>
+                <polyline points="14 20 14 14 20 14" stroke="url(#t7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Rotate PDF</h4>
+            <p>Rotate pages in any direction.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t8" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t8)" fill-opacity="0.08"/>
+                <rect x="14" y="16" width="20" height="16" rx="3" stroke="url(#t8)" stroke-width="2"/>
+                <path d="M14 24h20" stroke="url(#t8)" stroke-width="2"/>
+                <path d="M24 16v16" stroke="url(#t8)" stroke-width="2"/>
+              </svg>
+            </div>
+            <h4>Image Compressor</h4>
+            <p>Compress JPG, PNG, and WebP images.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT / TRUST
+         ============================================================ -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <span class="section-eyebrow">Why CrafterTools</span>
+            <h2 class="section-title" style="text-align:left">Built for people who care about their files.</h2>
+            <p class="about-text">
+              CrafterTools is a modern, privacy-first toolkit for PDFs and images.
+              Everything runs inside your browser  your documents never touch a server.
+              No accounts, no uploads, no tracking. Just fast, beautiful tools that respect your data.
+            </p>
+            <div class="about-points">
+              <div class="about-point">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Zero server uploads</span>
+              </div>
+              <div class="about-point">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>No account required</span>
+              </div>
+              <div class="about-point">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Works offline after loading</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-mark">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="40" height="40" rx="12" fill="url(#logoGrad2)"/>
+                <path d="M14 12h9l5 5v11a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z" fill="#fff" fill-opacity="0.95"/>
+                <path d="M23 12v5h5" stroke="#6C5CE7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 22h8M16 25.5h6" stroke="#6C5CE7" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="logo-text">Crafter<span>Tools</span></span>
+          </div>
+          <p class="footer-tagline">Compress smarter, not harder.</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h5>Product</h5>
+            <a href="#home">Compress PDF</a>
+            <a href="#tools">Other Tools</a>
+            <a href="#how-it-works">How It Works</a>
+          </div>
+          <div class="footer-col">
+            <h5>Company</h5>
+            <a href="about.html">About Us</a>
+            <a href="privacy-policy.html">Privacy</a>
+            <a href="term.html">Terms</a>
+          </div>
+          <div class="footer-col">
+            <h5>Support</h5>
+            <a href="contact.html">Contact</a>
+            <a href="contact.html">Help Center</a>
+            <a href="#">FAQ</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>© 2026 CrafterTools — Compress Smarter, Not Harder.</p>
+        <p class="footer-privacy">Your files stay on your device.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="pdfcompress.js"></script>
+</body>
+</html>
