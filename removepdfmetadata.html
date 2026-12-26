@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>free Remove PDF data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="removepdfmetadata.css">
+  <!-- PDF.js for page counting + thumbnail/preview rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- pdf-lib for reading + removing metadata -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+
+  <!-- ============================================================
+       AMBIENT BACKGROUND
+       ============================================================ -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6C5CE7"/>
+                <stop offset="1" stop-color="#4F46E5"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+            <!-- Shield outline -->
+            <path d="M20 9l9 4v9c0 6-4 10-9 12-5-2-9-6-9-12v-9l9-4z" fill="#fff" fill-opacity="0.95"/>
+            <!-- Eraser line across -->
+            <path d="M13 20l14-4" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 24l12-3.5" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </span>
+        <span class="logo-text">Crafter<span>Tools</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a href="#tools">Tools</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#home" class="nav-cta">Get Started</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section id="home" class="hero">
+      <div class="container">
+
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>100% Browser‑Based · Your PDF Never Leaves Your Device</span>
+          </div>
+          <h1 class="hero-title">
+            Remove Hidden PDF<br>
+            <span class="gradient-text">Metadata Instantly.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Protect your privacy by removing hidden document information before
+            <em>sharing your PDF.</em>
+          </p>
+        </div>
+
+        <!-- Upload area -->
+        <div class="upload-shell">
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-glow"></div>
+
+            <div class="upload-icon-wrap">
+              <svg class="upload-icon" viewBox="0 0 80 80" fill="none">
+                <defs>
+                  <linearGradient id="upGrad" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/>
+                    <stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="40" cy="40" r="36" fill="url(#upGrad)" fill-opacity="0.08"/>
+                <path d="M22 16h24l12 12v36a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="#fff" stroke="url(#upGrad)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M46 16v12h12" stroke="url(#upGrad)" stroke-width="2" stroke-linejoin="round"/>
+                <!-- Shield + eraser -->
+                <path d="M40 30l7 3v7c0 4-3 7-7 8-4-1-7-4-7-8v-7l7-3z" fill="url(#upGrad)" fill-opacity="0.15" stroke="url(#upGrad)" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M36 40l8-2" stroke="url(#upGrad)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <p class="upload-title">Drag &amp; drop your PDF here</p>
+            <p class="upload-sub">or</p>
+            <button class="btn btn-primary" id="browseBtn" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Browse Files
+            </button>
+            <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+            <p class="upload-hint">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              PDF only · Private &amp; secure · Works offline
+            </p>
+          </div>
+        </div>
+
+        <!-- Workspace -->
+        <div id="workspace" class="workspace hidden">
+
+          <!-- Preview card -->
+          <div class="preview-card glass">
+            <div class="preview-head">
+              <h2>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                Your PDF
+              </h2>
+              <button class="remove-file" id="removeFile" aria-label="Remove file" type="button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="pdf-preview-row">
+              <div class="pdf-thumb-wrap">
+                <canvas id="pdfThumb" class="pdf-thumb"></canvas>
+              </div>
+              <div class="pdf-info">
+                <div class="pdf-name" id="fileName">document.pdf</div>
+                <div class="pdf-meta-row">
+                  <span class="pdf-meta-item">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span id="fileSize">0 MB</span>
+                  </span>
+                  <span class="pdf-meta-item">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/></svg>
+                    <span id="filePages">0 pages</span>
+                  </span>
+                  <span class="pdf-meta-item">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                    <span id="fileMetaCount">0 fields</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metadata table card -->
+          <div class="metadata-card glass">
+            <div class="panel-head">
+              <h2>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="16" x2="12" y2="12"/>
+                  <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+                Detected Metadata
+                <span class="meta-count-badge" id="metaCountBadge">0 fields</span>
+              </h2>
+              <div class="quick-actions">
+                <button class="btn-quick" id="toggleAllBtn" type="button">Uncheck All</button>
+              </div>
+            </div>
+
+            <div class="metadata-table" id="metadataTable">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Options card -->
+          <div class="options-card glass">
+            <div class="panel-head">
+              <h2>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                Remove Options
+              </h2>
+            </div>
+
+            <div class="options-grid" id="optionsGrid">
+              <label class="option-item">
+                <input type="checkbox" id="optAll" data-key="all" checked>
+                <span class="option-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="option-label">Remove All Metadata</span>
+                <span class="option-hint">One-click — clears every field</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" id="optTitle" data-key="title" checked>
+                <span class="option-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="option-label">Title</span>
+                <span class="option-hint">Document title</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" id="optAuthor" data-key="author" checked>
+                <span class="option-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="option-label">Author</span>
+                <span class="option-hint">Document author</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" id="optSubject" data-key="subject" checked>
+                <span class="option-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="option-label">Subject</span>
+                <span class="option-hint">Document subject</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" id="optKeywords" data-key="keywords" checked>
+                <span class="option-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="option-label">Keywords</span>
+                <span class="option-hint">Search keywords</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" id="optCreator" data-key="creator" checked>
+                <span class="option-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="option-label">Creator</span>
+                <span class="option-hint">Application that created it</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" id="optProducer" data-key="producer" checked>
+                <span class="option-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="option-label">Producer</span>
+                <span class="option-hint">Application that produced it</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" id="optCreationDate" data-key="creationDate" checked>
+                <span class="option-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="option-label">Creation Date</span>
+                <span class="option-hint">When it was created</span>
+              </label>
+
+              <label class="option-item">
+                <input type="checkbox" id="optModDate" data-key="modDate" checked>
+                <span class="option-check"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="option-label">Modification Date</span>
+                <span class="option-hint">When it was last modified</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Privacy info card -->
+          <div class="privacy-card glass">
+            <div class="privacy-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs>
+                  <linearGradient id="privGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/>
+                    <stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="24" cy="24" r="22" fill="url(#privGrad)" fill-opacity="0.1"/>
+                <path d="M24 10l10 4v10c0 7-4.5 12-10 14-5.5-2-10-7-10-14V14l10-4z" fill="url(#privGrad)" fill-opacity="0.15" stroke="url(#privGrad)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M19 24l3.5 3.5L29 20" stroke="url(#privGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="privacy-text">
+              <h3>Your privacy is our priority</h3>
+              <p>Metadata can contain personal information like your name, software, and dates. Removing it helps protect your privacy. <strong>Your file is never uploaded</strong> — everything happens locally inside your browser.</p>
+            </div>
+          </div>
+
+          <!-- Settings panel -->
+          <div class="settings-panel glass">
+            <div class="panel-head">
+              <h2>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <polyline points="17 21 17 13 7 13 7 21"/>
+                  <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                Save Settings
+              </h2>
+            </div>
+
+            <div class="setting">
+              <label for="outputName">Output PDF Name</label>
+              <div class="name-input-wrap">
+                <input type="text" id="outputName" placeholder="Clean_PDF" autocomplete="off" spellcheck="false">
+                <span class="name-suffix">.pdf</span>
+              </div>
+              <p class="name-hint">Leave empty to use <strong>Clean_PDF.pdf</strong></p>
+            </div>
+
+            <div class="live-preview">
+              <div class="live-item">
+                <span class="live-label">Total fields</span>
+                <span class="live-value" id="liveTotal">0</span>
+              </div>
+              <div class="live-item">
+                <span class="live-label">To remove</span>
+                <span class="live-value live-danger" id="liveRemoving">0</span>
+              </div>
+              <div class="live-item">
+                <span class="live-label">Will remain</span>
+                <span class="live-value live-highlight" id="liveRemaining">0</span>
+              </div>
+            </div>
+
+            <button class="btn btn-save" id="saveBtn" disabled>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+              Remove Metadata
+            </button>
+          </div>
+        </div>
+
+        <!-- Cleaning Animation Overlay -->
+        <div id="cleanOverlay" class="clean-overlay hidden">
+          <div class="clean-stage">
+            <div class="clean-particles" id="cleanParticles"></div>
+
+            <div class="clean-shield-wrap">
+              <div class="clean-shield-glow"></div>
+              <svg class="clean-shield-svg" viewBox="0 0 180 220" fill="none">
+                <defs>
+                  <linearGradient id="shieldGrad" x1="0" y1="0" x2="180" y2="220" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/>
+                    <stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                  <linearGradient id="shieldSuccessGrad" x1="0" y1="0" x2="180" y2="220" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#10B981"/>
+                    <stop offset="1" stop-color="#059669"/>
+                  </linearGradient>
+                </defs>
+                <!-- Shield body -->
+                <path d="M90 20l60 22v62c0 40-27 70-60 82-33-12-60-42-60-82V42l60-22z" fill="#fff" stroke="url(#shieldGrad)" stroke-width="4" stroke-linejoin="round" id="shieldPath"/>
+                <!-- PDF inside shield -->
+                <path d="M74 70h32l14 14v46a4 4 0 0 1-4 4H74a4 4 0 0 1-4-4V74a4 4 0 0 1 4-4z" fill="#fff" stroke="url(#shieldGrad)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M106 70v14h14" stroke="url(#shieldGrad)" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="78" y="92" width="24" height="4" rx="2" fill="url(#shieldGrad)" fill-opacity="0.5"/>
+                <rect x="78" y="102" width="18" height="4" rx="2" fill="url(#shieldGrad)" fill-opacity="0.35"/>
+                <rect x="78" y="112" width="20" height="4" rx="2" fill="url(#shieldGrad)" fill-opacity="0.25"/>
+              </svg>
+              <!-- Floating metadata labels -->
+              <div class="floating-labels" id="floatingLabels"></div>
+              <!-- Scanning beam -->
+              <div class="scan-beam" id="scanBeam"></div>
+            </div>
+
+            <div class="progress-ring-wrap">
+              <svg class="progress-ring" width="140" height="140">
+                <circle class="ring-bg" cx="70" cy="70" r="60" stroke-width="6"/>
+                <circle class="ring-fill" id="ringFill" cx="70" cy="70" r="60" stroke-width="6"/>
+              </svg>
+              <div class="progress-text">
+                <span class="progress-percent" id="progressPercent">0%</span>
+                <span class="progress-label">Cleaning</span>
+              </div>
+            </div>
+
+            <p class="clean-status" id="cleanStatus">Scanning metadata…</p>
+          </div>
+        </div>
+
+        <!-- Success check -->
+        <div id="successCheck" class="success-check hidden">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" fill="#10B981" fill-opacity="0.12"/>
+            <circle cx="32" cy="32" r="24" fill="#10B981"/>
+            <path d="M22 33l7 7 13-14" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Confetti layer -->
+        <div id="confettiLayer" class="confetti-layer hidden"></div>
+
+        <!-- Result Panel -->
+        <div id="resultPanel" class="result-panel glass hidden">
+          <div class="result-header">
+            <div class="result-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="22" fill="#10B981" fill-opacity="0.12"/>
+                <circle cx="24" cy="24" r="16" fill="#10B981"/>
+                <path d="M17 25l5 5 9-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="result-title">Metadata Removed</h2>
+              <p class="result-sub">Your clean PDF is ready</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-label">Original Fields</span>
+              <span class="stat-value" id="resultOriginal">—</span>
+            </div>
+            <div class="stat stat-danger">
+              <span class="stat-label">Removed</span>
+              <span class="stat-value" id="resultRemoved">—</span>
+            </div>
+            <div class="stat stat-highlight">
+              <span class="stat-label">Remaining</span>
+              <span class="stat-value" id="resultRemaining">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Output File</span>
+              <span class="stat-value stat-green" id="resultName">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">File Size</span>
+              <span class="stat-value" id="resultSize">—</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-preview" id="previewCleanBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              Preview Clean PDF
+            </button>
+            <button class="btn btn-download" id="downloadBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download Clean PDF
+            </button>
+            <button class="btn btn-secondary" id="cleanAnotherBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+              Clean Another PDF
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FEATURES
+         ============================================================ -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Why CrafterTools</span>
+          <h2 class="section-title">Premium Features</h2>
+          <p class="section-sub"><em>Everything you need to clean metadata beautifully.</em></p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f1)" fill-opacity="0.1"/>
+                <rect x="12" y="12" width="24" height="24" rx="4" stroke="url(#f1)" stroke-width="2"/>
+                <path d="M18 18l12 12M30 18L18 30" stroke="url(#f1)" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Remove Hidden Metadata</h3>
+            <p>Strip title, author, creator, dates and more — hidden fields disappear completely.</p>
+          </div>
+
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f2" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f2)" fill-opacity="0.1"/>
+                <path d="M24 10l10 4v10c0 6-4 10-10 12-6-2-10-6-10-12V14l10-4z" stroke="url(#f2)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M20 24l3 3 6-6" stroke="url(#f2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Privacy Protection</h3>
+            <p>Metadata can expose personal data. Removing it keeps you safe when sharing.</p>
+          </div>
+
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f3" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f3)" fill-opacity="0.1"/>
+                <rect x="12" y="14" width="24" height="20" rx="4" stroke="url(#f3)" stroke-width="2"/>
+                <path d="M12 20h24" stroke="url(#f3)" stroke-width="2"/>
+                <circle cx="18" cy="17" r="1.2" fill="url(#f3)"/>
+                <circle cx="22" cy="17" r="1.2" fill="url(#f3)"/>
+              </svg>
+            </div>
+            <h3>Browser Processing</h3>
+            <p>No installs, no plugins. Pure HTML, CSS and JavaScript running locally.</p>
+          </div>
+
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f4" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f4)" fill-opacity="0.1"/>
+                <circle cx="24" cy="24" r="10" stroke="url(#f4)" stroke-width="2"/>
+                <path d="M24 18v6l4 4" stroke="url(#f4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>High Quality</h3>
+            <p>Page content is preserved exactly — only hidden information is removed.</p>
+          </div>
+
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f5" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f5)" fill-opacity="0.1"/>
+                <rect x="16" y="20" width="16" height="14" rx="3" stroke="url(#f5)" stroke-width="2"/>
+                <path d="M20 20v-4a4 4 0 0 1 8 0v4" stroke="url(#f5)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="24" cy="27" r="2" fill="url(#f5)"/>
+              </svg>
+            </div>
+            <h3>Secure</h3>
+            <p>Your PDF never leaves your device. Zero uploads, zero tracking, zero storage.</p>
+          </div>
+
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f6" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f6)" fill-opacity="0.1"/>
+                <rect x="17" y="12" width="14" height="24" rx="3" stroke="url(#f6)" stroke-width="2"/>
+                <circle cx="24" cy="31" r="1.4" fill="url(#f6)"/>
+                <path d="M32 22c2 1 3 2 3 4s-1 3-3 4" stroke="url(#f6)" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Mobile Friendly</h3>
+            <p>Beautifully responsive. Works flawlessly on phones, tablets and desktops.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HOW IT WORKS
+         ============================================================ -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Simple Process</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-sub"><em>Three effortless steps to a privacy-safe PDF.</em></p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-bg-num">01</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 72 72" fill="none">
+                <defs><linearGradient id="s1" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <circle cx="36" cy="36" r="34" fill="url(#s1)" fill-opacity="0.08"/>
+                <path d="M26 20h16l8 8v24a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z" stroke="url(#s1)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M42 20v8h8" stroke="url(#s1)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M36 38v10M36 48l-4-4M36 48l4-4" stroke="url(#s1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Upload PDF</h3>
+            <p>Drag &amp; drop or browse to select the PDF you want to clean.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-bg-num">02</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 72 72" fill="none">
+                <defs><linearGradient id="s2" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <circle cx="36" cy="36" r="34" fill="url(#s2)" fill-opacity="0.08"/>
+                <path d="M36 14l14 6v14c0 9-6 15-14 18-8-3-14-9-14-18V20l14-6z" stroke="url(#s2)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M28 34l8-2" stroke="url(#s2)" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M30 40l12-3" stroke="url(#s2)" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <h3>Remove Metadata</h3>
+            <p>Choose which fields to remove, or use one-click Remove All.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-bg-num">03</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 72 72" fill="none">
+                <defs><linearGradient id="s3" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <circle cx="36" cy="36" r="34" fill="url(#s3)" fill-opacity="0.08"/>
+                <path d="M22 16h18l10 10v28a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" stroke="url(#s3)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M40 16v10h10" stroke="url(#s3)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M36 46v-12M36 46l-5-5M36 46l5-5" stroke="url(#s3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Preview &amp; Download</h3>
+            <p>Preview the cleaned PDF, then download it with your preferred filename.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ
+         ============================================================ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Questions</span>
+          <h2 class="section-title">Frequently Asked</h2>
+          <p class="section-sub"><em>Everything you might be wondering about.</em></p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item glass">
+            <button class="faq-question" type="button">
+              <span>What is PDF metadata?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Metadata contains hidden information such as author, title, creator, and creation date. It is stored inside the PDF but isn't usually visible on the pages.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-question" type="button">
+              <span>Will removing metadata affect my PDF content?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>No. Only hidden document information is removed. Page content, formatting, images, and links stay exactly as they were.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-question" type="button">
+              <span>Will my PDF be uploaded?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>No. Everything happens locally inside your browser. Your file is never uploaded, stored, or transmitted anywhere.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-question" type="button">
+              <span>Can I preview before downloading?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. After cleaning, click "Preview Clean PDF" to browse the pages with zoom and navigation controls before downloading.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-question" type="button">
+              <span>Can I rename the cleaned PDF?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Enter any filename in the "Output PDF Name" field before saving. If left empty, the file is saved as <strong>Clean_PDF.pdf</strong>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-question" type="button">
+              <span>Is this tool free?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Completely free with no registration, no watermarks, and no hidden limits.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         OTHER TOOLS
+         ============================================================ -->
+    <section id="tools" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Explore More</span>
+          <h2 class="section-title">Other Tools</h2>
+          <p class="section-sub"><em>A complete suite of premium browser-based utilities.</em></p>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t1)" fill-opacity="0.08"/>
+                <path d="M16 12h10l6 6v18a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" stroke="url(#t1)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M26 12v6h6" stroke="url(#t1)" stroke-width="2"/>
+                <path d="M20 28h8M20 33h5" stroke="url(#t1)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>PDF Compressor</h4>
+            <p>Shrink PDFs without losing quality.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t2" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t2)" fill-opacity="0.08"/>
+                <rect x="13" y="14" width="10" height="20" rx="2" stroke="url(#t2)" stroke-width="2"/>
+                <rect x="25" y="14" width="10" height="20" rx="2" stroke="url(#t2)" stroke-width="2"/>
+                <path d="M23 20v8M23 20l-3 3M23 20l3 3" stroke="url(#t2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Merge PDF</h4>
+            <p>Combine multiple PDFs into one.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t3" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t3)" fill-opacity="0.08"/>
+                <rect x="14" y="14" width="20" height="20" rx="3" stroke="url(#t3)" stroke-width="2"/>
+                <path d="M24 14v20" stroke="url(#t3)" stroke-width="2" stroke-dasharray="2 3"/>
+              </svg>
+            </div>
+            <h4>Split PDF</h4>
+            <p>Split a PDF into separate pages.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t4" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t4)" fill-opacity="0.08"/>
+                <path d="M24 14a10 10 0 1 1-9.5 13" stroke="url(#t4)" stroke-width="2" stroke-linecap="round"/>
+                <polyline points="14 20 14 14 20 14" stroke="url(#t4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Rotate PDF</h4>
+            <p>Rotate pages in any direction.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t5" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t5)" fill-opacity="0.08"/>
+                <path d="M16 12h10l6 6v18a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" stroke="url(#t5)" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="30" cy="30" r="5" fill="#EF4444"/>
+                <path d="M28 28l4 4M32 28l-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>Remove PDF Pages</h4>
+            <p>Delete unwanted pages from a PDF.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t6" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t6)" fill-opacity="0.08"/>
+                <rect x="10" y="12" width="12" height="10" rx="2" stroke="url(#t6)" stroke-width="2"/>
+                <rect x="26" y="12" width="12" height="10" rx="2" stroke="url(#t6)" stroke-width="2"/>
+                <rect x="10" y="26" width="12" height="10" rx="2" stroke="url(#t6)" stroke-width="2"/>
+                <rect x="26" y="26" width="12" height="10" rx="2" stroke="url(#t6)" stroke-width="2"/>
+                <path d="M22 17h4M24 15l2 2-2 2" stroke="url(#t6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Rearrange PDF Pages</h4>
+            <p>Reorder pages with drag &amp; drop.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t7" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t7)" fill-opacity="0.08"/>
+                <rect x="14" y="14" width="20" height="20" rx="3" stroke="url(#t7)" stroke-width="2"/>
+                <circle cx="20" cy="20" r="2" fill="url(#t7)"/>
+                <path d="M16 28l5-5 4 4 3-3 4 4" stroke="url(#t7)" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>PDF to Image</h4>
+            <p>Convert PDF pages to JPG or PNG.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t8" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t8)" fill-opacity="0.08"/>
+                <rect x="14" y="14" width="10" height="10" rx="2" stroke="url(#t8)" stroke-width="2"/>
+                <rect x="26" y="14" width="10" height="10" rx="2" stroke="url(#t8)" stroke-width="2"/>
+                <rect x="14" y="26" width="22" height="10" rx="2" stroke="url(#t8)" stroke-width="2"/>
+              </svg>
+            </div>
+            <h4>Image to PDF</h4>
+            <p>Turn images into a beautiful PDF.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT
+         ============================================================ -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <span class="section-eyebrow">About CrafterTools</span>
+            <h2 class="section-title" style="text-align:left">Beautiful tools that respect your privacy.</h2>
+            <p class="about-text">
+              <em>CrafterTools is a modern, privacy-first toolkit for PDFs and images.</em>
+              Everything runs inside your browser — your documents never touch a server.
+              No accounts, no uploads, no tracking. Just fast, beautiful tools designed
+              with care and craftsmanship.
+            </p>
+            <div class="about-points">
+              <div class="about-point">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Zero server uploads</span>
+              </div>
+              <div class="about-point">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>No account required</span>
+              </div>
+              <div class="about-point">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Works offline after loading</span>
+              </div>
+              <div class="about-point">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Beautifully crafted UI</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-mark">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="40" height="40" rx="12" fill="url(#logoGrad2)"/>
+                <path d="M20 9l9 4v9c0 6-4 10-9 12-5-2-9-6-9-12v-9l9-4z" fill="#fff" fill-opacity="0.95"/>
+                <path d="M13 20l14-4" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="logo-text">Crafter<span>Tools</span></span>
+          </div>
+          <p class="footer-tagline">Privacy made beautiful.</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h5>Product</h5>
+            <a href="#home">Remove PDF Metadata</a>
+            <a href="#tools">Other Tools</a>
+            <a href="#features">Features</a>
+          </div>
+          <div class="footer-col">
+            <h5>Company</h5>
+            <a href="about.html">About Us</a>
+            <a href="privacy-policy.html">Privacy</a>
+            <a href="term.html">Terms</a>
+          </div>
+          <div class="footer-col">
+            <h5>Support</h5>
+            <a href="#faq">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="contact.html">Help Center</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>© 2026 CrafterTools — Privacy Made Beautiful.</p>
+        <p class="footer-privacy">Your files stay on your device.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       PREVIEW MODAL
+       ============================================================ -->
+  <div id="previewModal" class="preview-modal hidden">
+    <div class="preview-modal-backdrop"></div>
+    <div class="preview-modal-content glass">
+      <div class="preview-modal-head">
+        <h3 id="previewModalTitle">PDF Preview</h3>
+        <div class="preview-modal-actions">
+          <button class="modal-icon-btn" id="zoomOutBtn" aria-label="Zoom out" title="Zoom out">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <span class="zoom-level" id="zoomLevel">100%</span>
+          <button class="modal-icon-btn" id="zoomInBtn" aria-label="Zoom in" title="Zoom in">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <button class="modal-icon-btn" id="fullscreenBtn" aria-label="Fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"/>
+              <polyline points="9 21 3 21 3 15"/>
+              <line x1="21" y1="3" x2="14" y2="10"/>
+              <line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+          </button>
+          <button class="modal-icon-btn modal-close" id="closePreviewBtn" aria-label="Close preview" title="Close">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-modal-body" id="previewModalBody">
+        <div class="preview-canvas-wrap" id="previewCanvasWrap">
+          <canvas id="previewCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="preview-modal-foot">
+        <button class="modal-nav-btn" id="prevPageBtn" aria-label="Previous page">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          Previous
+        </button>
+        <span class="page-indicator">
+          Page <strong id="currentPageNum">1</strong> of <span id="totalPageNum">1</span>
+        </span>
+        <button class="modal-nav-btn" id="nextPageBtn" aria-label="Next page">
+          Next
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="removepdfmetadata.js"></script>
+</body>
+</html>
