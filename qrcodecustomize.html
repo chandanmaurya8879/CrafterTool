@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Free QR Code Customizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="qrcodecustomize.css">
+  <!-- QR code generator (browser UMD build) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <!-- jsPDF for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ============================================================
+       AMBIENT BACKGROUND
+       ============================================================ -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6C5CE7"/>
+                <stop offset="1" stop-color="#4F46E5"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+            <rect x="9" y="9" width="8" height="8" rx="1.5" fill="#fff" fill-opacity="0.95"/>
+            <rect x="23" y="9" width="8" height="8" rx="1.5" fill="#fff" fill-opacity="0.65"/>
+            <rect x="9" y="23" width="8" height="8" rx="1.5" fill="#fff" fill-opacity="0.65"/>
+            <rect x="23" y="23" width="4" height="4" rx="1" fill="#fff" fill-opacity="0.95"/>
+            <rect x="29" y="23" width="2" height="2" rx="0.5" fill="#fff" fill-opacity="0.5"/>
+            <rect x="23" y="29" width="2" height="2" rx="0.5" fill="#fff" fill-opacity="0.5"/>
+            <rect x="27" y="29" width="4" height="2" rx="0.5" fill="#fff" fill-opacity="0.95"/>
+          </svg>
+        </span>
+        <span class="logo-text">Crafter<span>Tools</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="#templates">Templates</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#studio" class="nav-cta">Get Started</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section id="home" class="hero">
+      <div class="container">
+
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>100% Browser‑Based · No Uploads · No Accounts</span>
+          </div>
+          <h1 class="hero-title">
+            Create Beautiful<br>
+            <span class="gradient-text">Custom QR Codes.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Design stylish QR Codes with custom colors, logos, gradients, frames
+            and shapes <em>directly inside your browser.</em>
+          </p>
+        </div>
+
+        <!-- Hero QR preview -->
+        <div class="hero-preview-wrap">
+          <div class="hero-qr-card glass">
+            <canvas id="heroQrCanvas" width="260" height="260"></canvas>
+          </div>
+          <div class="hero-qr-caption">Live · Customizable · Scannable</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STUDIO (main customizer)
+         ============================================================ -->
+    <section id="studio" class="studio-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">QR Code Studio</span>
+          <h2 class="section-title">Design Your Perfect QR Code</h2>
+          <p class="section-sub"><em>Every change updates the preview instantly.</em></p>
+        </div>
+
+        <div class="studio-layout">
+
+          <!-- LEFT: Controls -->
+          <div class="studio-controls">
+
+            <!-- Content type -->
+            <div class="control-card glass">
+              <div class="control-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                  Content
+                </h3>
+              </div>
+
+              <div class="control-body">
+                <label class="field-label" for="contentType">Type</label>
+                <div class="select-wrap">
+                  <select id="contentType" class="text-input">
+                    <option value="url" selected>Website URL</option>
+                    <option value="text">Plain Text</option>
+                    <option value="email">Email</option>
+                    <option value="phone">Phone Number</option>
+                    <option value="sms">SMS</option>
+                    <option value="wifi">Wi-Fi</option>
+                    <option value="vcard">Contact (vCard)</option>
+                    <option value="location">Google Maps Location</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="telegram">Telegram</option>
+                    <option value="facebook">Facebook</option>
+                    <option value="instagram">Instagram</option>
+                    <option value="youtube">YouTube</option>
+                    <option value="twitter">X (Twitter)</option>
+                    <option value="linkedin">LinkedIn</option>
+                    <option value="pdflink">PDF Link</option>
+                    <option value="appstore">App Store Link</option>
+                    <option value="playstore">Play Store Link</option>
+                  </select>
+                </div>
+
+                <div class="content-fields" id="contentFields"></div>
+              </div>
+            </div>
+
+            <!-- Colors -->
+            <div class="control-card glass">
+              <div class="control-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="13.5" cy="6.5" r="2.5"/>
+                    <circle cx="17.5" cy="10.5" r="2.5"/>
+                    <circle cx="8.5" cy="7.5" r="2.5"/>
+                    <circle cx="6.5" cy="12.5" r="2.5"/>
+                    <path d="M12 2a10 10 0 0 0 0 20c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.17-.6-1.6-.36-.42-.9-.9-.9-1.9 0-1.38 1.12-2.5 2.5-2.5H16a6 6 0 0 0 6-6c0-3.31-4.48-6-10-6z"/>
+                  </svg>
+                  Colors
+                </h3>
+              </div>
+
+              <div class="control-body">
+                <div class="segmented" id="colorModeSeg">
+                  <button class="seg-btn active" data-mode="solid" type="button">Solid</button>
+                  <button class="seg-btn" data-mode="linear" type="button">Linear</button>
+                  <button class="seg-btn" data-mode="radial" type="button">Radial</button>
+                </div>
+
+                <div class="color-pair">
+                  <div>
+                    <label class="field-label" for="fgColor">Foreground</label>
+                    <div class="color-wrap">
+                      <input type="color" id="fgColor" value="#0f0f1a">
+                      <span class="color-label" id="fgColorLabel">#0F0F1A</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="bgColor">Background</label>
+                    <div class="color-wrap">
+                      <input type="color" id="bgColor" value="#ffffff">
+                      <span class="color-label" id="bgColorLabel">#FFFFFF</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="gradient-wrap hidden" id="gradientWrap">
+                  <div class="color-pair">
+                    <div>
+                      <label class="field-label" for="gradColor1">Gradient 1</label>
+                      <div class="color-wrap">
+                        <input type="color" id="gradColor1" value="#6c5ce7">
+                        <span class="color-label" id="gradColor1Label">#6C5CE7</span>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="field-label" for="gradColor2">Gradient 2</label>
+                      <div class="color-wrap">
+                        <input type="color" id="gradColor2" value="#4f46e5">
+                        <span class="color-label" id="gradColor2Label">#4F46E5</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="toggle-row">
+                  <label class="toggle-label">Transparent background</label>
+                  <label class="toggle">
+                    <input type="checkbox" id="transparentBg">
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- QR Shapes -->
+            <div class="control-card glass">
+              <div class="control-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="4"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                  </svg>
+                  QR Shape
+                </h3>
+              </div>
+
+              <div class="control-body">
+                <div class="shape-grid" id="shapeGrid">
+                  <button class="shape-btn active" data-shape="square" type="button" title="Square">
+                    <span class="shape-preview square"></span>
+                  </button>
+                  <button class="shape-btn" data-shape="rounded" type="button" title="Rounded">
+                    <span class="shape-preview rounded"></span>
+                  </button>
+                  <button class="shape-btn" data-shape="circle" type="button" title="Circle">
+                    <span class="shape-preview circle"></span>
+                  </button>
+                  <button class="shape-btn" data-shape="diamond" type="button" title="Diamond">
+                    <span class="shape-preview diamond"></span>
+                  </button>
+                  <button class="shape-btn" data-shape="hexagon" type="button" title="Hexagon">
+                    <span class="shape-preview hexagon"></span>
+                  </button>
+                  <button class="shape-btn" data-shape="dot" type="button" title="Dot">
+                    <span class="shape-preview dot"></span>
+                  </button>
+                  <button class="shape-btn" data-shape="bubble" type="button" title="Bubble">
+                    <span class="shape-preview bubble"></span>
+                  </button>
+                  <button class="shape-btn" data-shape="pixel" type="button" title="Pixel">
+                    <span class="shape-preview pixel"></span>
+                  </button>
+                </div>
+
+                <label class="field-label" for="moduleSize">Module Size <span id="moduleSizeValue">100%</span></label>
+                <div class="range-wrap">
+                  <input type="range" id="moduleSize" min="60" max="100" value="100" step="2">
+                  <div class="range-track"><div class="range-fill" id="moduleSizeFill"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Eye styles -->
+            <div class="control-card glass">
+              <div class="control-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="8" height="8" rx="1"/>
+                    <rect x="13" y="3" width="8" height="8" rx="1"/>
+                    <rect x="3" y="13" width="8" height="8" rx="1"/>
+                  </svg>
+                  Eye Style
+                </h3>
+              </div>
+
+              <div class="control-body">
+                <label class="field-label" for="eyeShape">Eye Shape</label>
+                <div class="select-wrap">
+                  <select id="eyeShape" class="text-input">
+                    <option value="square" selected>Square</option>
+                    <option value="rounded">Rounded</option>
+                    <option value="circle">Circle</option>
+                    <option value="leaf">Leaf</option>
+                  </select>
+                </div>
+
+                <div class="color-pair" style="margin-top: 12px;">
+                  <div>
+                    <label class="field-label" for="eyeColor">Eye Color</label>
+                    <div class="color-wrap">
+                      <input type="color" id="eyeColor" value="#6c5ce7">
+                      <span class="color-label" id="eyeColorLabel">#6C5CE7</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="eyeBorderColor">Eye Border</label>
+                    <div class="color-wrap">
+                      <input type="color" id="eyeBorderColor" value="#0f0f1a">
+                      <span class="color-label" id="eyeBorderColorLabel">#0F0F1A</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="toggle-row">
+                  <label class="toggle-label">Custom eye color</label>
+                  <label class="toggle">
+                    <input type="checkbox" id="customEyeColor">
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo -->
+            <div class="control-card glass">
+              <div class="control-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                  </svg>
+                  Logo
+                </h3>
+              </div>
+
+              <div class="control-body">
+                <label class="upload-zone" for="logoInput">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  <span>Click to upload logo</span>
+                  <small>PNG · SVG · JPG</small>
+                  <input type="file" id="logoInput" accept="image/png,image/svg+xml,image/jpeg" hidden>
+                </label>
+
+                <div class="logo-preview hidden" id="logoPreview">
+                  <img id="logoPreviewImg" alt="Logo preview">
+                  <button id="removeLogoBtn" class="remove-btn" type="button" title="Remove logo">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <label class="field-label" for="logoSize">Logo Size <span id="logoSizeValue">22%</span></label>
+                <div class="range-wrap">
+                  <input type="range" id="logoSize" min="12" max="32" value="22" step="1">
+                  <div class="range-track"><div class="range-fill" id="logoSizeFill"></div></div>
+                </div>
+
+                <div class="toggle-row">
+                  <label class="toggle-label">Rounded corners</label>
+                  <label class="toggle">
+                    <input type="checkbox" id="logoRounded" checked>
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <label class="toggle-label">Shadow</label>
+                  <label class="toggle">
+                    <input type="checkbox" id="logoShadow" checked>
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <label class="toggle-label">Border</label>
+                  <label class="toggle">
+                    <input type="checkbox" id="logoBorder">
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Frames -->
+            <div class="control-card glass">
+              <div class="control-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="4"/>
+                    <rect x="6" y="6" width="12" height="12" rx="2"/>
+                  </svg>
+                  Frame
+                </h3>
+              </div>
+
+              <div class="control-body">
+                <div class="frame-grid" id="frameGrid">
+                  <button class="frame-btn active" data-frame="none" type="button">None</button>
+                  <button class="frame-btn" data-frame="scanme" type="button">Scan Me</button>
+                  <button class="frame-btn" data-frame="scanhere" type="button">Scan Here</button>
+                  <button class="frame-btn" data-frame="discount" type="button">Discount</button>
+                  <button class="frame-btn" data-frame="website" type="button">Website</button>
+                  <button class="frame-btn" data-frame="contact" type="button">Contact</button>
+                  <button class="frame-btn" data-frame="social" type="button">Social</button>
+                  <button class="frame-btn" data-frame="minimal" type="button">Minimal</button>
+                  <button class="frame-btn" data-frame="business" type="button">Business</button>
+                  <button class="frame-btn" data-frame="luxury" type="button">Luxury</button>
+                </div>
+
+                <label class="field-label" for="frameText">Custom Frame Text</label>
+                <input type="text" id="frameText" class="text-input" placeholder="Scan me" maxlength="40">
+
+                <div class="color-pair" style="margin-top: 12px;">
+                  <div>
+                    <label class="field-label" for="frameColor">Frame Text Color</label>
+                    <div class="color-wrap">
+                      <input type="color" id="frameColor" value="#6c5ce7">
+                      <span class="color-label" id="frameColorLabel">#6C5CE7</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="frameBgColor">Frame BG</label>
+                    <div class="color-wrap">
+                      <input type="color" id="frameBgColor" value="#ffffff">
+                      <span class="color-label" id="frameBgColorLabel">#FFFFFF</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Text -->
+            <div class="control-card glass">
+              <div class="control-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 7 4 4 20 4 20 7"/>
+                    <line x1="9" y1="20" x2="15" y2="20"/>
+                    <line x1="12" y1="4" x2="12" y2="20"/>
+                  </svg>
+                  Caption Text
+                </h3>
+              </div>
+
+              <div class="control-body">
+                <label class="field-label" for="captionText">Caption</label>
+                <input type="text" id="captionText" class="text-input" placeholder="Add a caption" maxlength="40">
+
+                <div class="color-pair" style="margin-top: 12px;">
+                  <div>
+                    <label class="field-label" for="captionColor">Color</label>
+                    <div class="color-wrap">
+                      <input type="color" id="captionColor" value="#0f0f1a">
+                      <span class="color-label" id="captionColorLabel">#0F0F1A</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="captionSize">Size <span id="captionSizeValue">18px</span></label>
+                    <div class="range-wrap">
+                      <input type="range" id="captionSize" min="10" max="40" value="18" step="1">
+                      <div class="range-track"><div class="range-fill" id="captionSizeFill"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="style-toggles">
+                  <label class="style-toggle">
+                    <input type="checkbox" id="captionBold">
+                    <span class="toggle-box"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    <span class="toggle-label">Bold</span>
+                  </label>
+                  <label class="style-toggle">
+                    <input type="checkbox" id="captionItalic">
+                    <span class="toggle-box"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    <span class="toggle-label">Italic</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Background -->
+            <div class="control-card glass">
+              <div class="control-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+                  </svg>
+                  Background
+                </h3>
+              </div>
+
+              <div class="control-body">
+                <div class="bg-mode-grid" id="bgModeGrid">
+                  <button class="bg-mode-btn" data-mode="transparent" type="button">Transparent</button>
+                  <button class="bg-mode-btn active" data-mode="white" type="button">White</button>
+                  <button class="bg-mode-btn" data-mode="solid" type="button">Solid</button>
+                  <button class="bg-mode-btn" data-mode="gradient" type="button">Gradient</button>
+                </div>
+
+                <div class="hidden" id="bgGradientControls" style="margin-top: 12px;">
+                  <div class="color-pair">
+                    <div>
+                      <label class="field-label" for="bgGrad1">BG Color 1</label>
+                      <div class="color-wrap">
+                        <input type="color" id="bgGrad1" value="#f5f3ff">
+                        <span class="color-label" id="bgGrad1Label">#F5F3FF</span>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="field-label" for="bgGrad2">BG Color 2</label>
+                      <div class="color-wrap">
+                        <input type="color" id="bgGrad2" value="#ede9fe">
+                        <span class="color-label" id="bgGrad2Label">#EDE9FE</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Advanced -->
+            <div class="control-card glass">
+              <div class="control-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                  Advanced
+                </h3>
+              </div>
+
+              <div class="control-body">
+                <label class="field-label" for="errorLevel">Error Correction</label>
+                <div class="select-wrap">
+                  <select id="errorLevel" class="text-input">
+                    <option value="L">Low (7%)</option>
+                    <option value="M" selected>Medium (15%)</option>
+                    <option value="Q">Quartile (25%)</option>
+                    <option value="H">High (30%)</option>
+                  </select>
+                </div>
+
+                <label class="field-label" for="qrSizeSlider">Size <span id="qrSizeValue">512px</span></label>
+                <div class="range-wrap">
+                  <input type="range" id="qrSizeSlider" min="100" max="2000" value="512" step="20">
+                  <div class="range-track"><div class="range-fill" id="qrSizeFill"></div></div>
+                </div>
+
+                <label class="field-label" for="marginSlider">Margin <span id="marginValue">4 modules</span></label>
+                <div class="range-wrap">
+                  <input type="range" id="marginSlider" min="0" max="10" value="4" step="1">
+                  <div class="range-track"><div class="range-fill" id="marginFill"></div></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT: Preview + Download -->
+          <div class="studio-preview">
+
+            <!-- Preview card -->
+            <div class="preview-card glass">
+              <div class="preview-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  Live Preview
+                </h3>
+                <span class="scan-score" id="scanScore">
+                  <span class="scan-dot"></span>
+                  Excellent
+                </span>
+              </div>
+
+              <div class="preview-stage">
+                <canvas id="mainQrCanvas" width="512" height="512"></canvas>
+              </div>
+
+              <div class="preview-stats">
+                <div class="stat-item">
+                  <span class="stat-label">Modules</span>
+                  <span class="stat-value" id="statModules">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Error Level</span>
+                  <span class="stat-value" id="statError">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Size</span>
+                  <span class="stat-value" id="statSize">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Scannability</span>
+                  <span class="stat-value" id="statScan">—</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scan test card -->
+            <div class="scan-test-card glass">
+              <div class="scan-test-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/>
+                    <rect x="8" y="8" width="8" height="8" rx="1"/>
+                  </svg>
+                  Scan Test
+                </h3>
+              </div>
+              <div class="scan-status" id="scanStatus">
+                <div class="scan-status-icon" id="scanStatusIcon">✅</div>
+                <div>
+                  <div class="scan-status-title" id="scanStatusTitle">Excellent</div>
+                  <div class="scan-status-desc" id="scanStatusDesc">This QR code will scan reliably on most devices.</div>
+                </div>
+              </div>
+              <ul class="scan-tips" id="scanTips"></ul>
+            </div>
+
+            <!-- Export card -->
+            <div class="export-card glass">
+              <div class="export-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  Export
+                </h3>
+              </div>
+
+              <div class="export-controls">
+                <div class="export-res-grid" id="exportResGrid">
+                  <button class="res-btn" data-res="1" type="button">Standard</button>
+                  <button class="res-btn active" data-res="2" type="button">HD</button>
+                  <button class="res-btn" data-res="4" type="button">Ultra HD</button>
+                </div>
+              </div>
+
+              <button class="btn btn-generate" id="generateBtn" type="button">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"/>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+                Generate QR Code
+              </button>
+
+              <div class="download-group hidden" id="downloadGroup">
+                <button class="btn btn-download" id="downloadPngBtn" type="button">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  PNG
+                </button>
+                <button class="btn btn-secondary" id="downloadSvgBtn" type="button">SVG</button>
+                <button class="btn btn-secondary" id="downloadJpgBtn" type="button">JPG</button>
+                <button class="btn btn-secondary" id="downloadWebpBtn" type="button">WEBP</button>
+                <button class="btn btn-secondary" id="downloadPdfBtn" type="button">PDF</button>
+              </div>
+            </div>
+
+            <!-- Presets -->
+            <div class="presets-card glass">
+              <div class="presets-head">
+                <h3>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                  </svg>
+                  Presets
+                </h3>
+                <div class="preset-actions">
+                  <button class="btn-icon" id="savePresetBtn" type="button" title="Save current design">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                      <polyline points="17 21 17 13 7 13 7 21"/>
+                      <polyline points="7 3 7 8 15 8"/>
+                    </svg>
+                  </button>
+                  <button class="btn-icon" id="exportPresetsBtn" type="button" title="Export presets">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                  </button>
+                  <button class="btn-icon" id="importPresetsBtn" type="button" title="Import presets">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="7 10 12 15 17 10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                  </button>
+                  <input type="file" id="importPresetsInput" accept="application/json,.json" hidden>
+                </div>
+              </div>
+              <div class="preset-list" id="presetList"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TEMPLATES
+         ============================================================ -->
+    <section id="templates" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Ready-Made Styles</span>
+          <h2 class="section-title">Templates Gallery</h2>
+          <p class="section-sub"><em>One click applies every setting instantly.</em></p>
+        </div>
+
+        <div class="templates-grid" id="templatesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FEATURES
+         ============================================================ -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Why CrafterTools</span>
+          <h2 class="section-title">Premium Features</h2>
+          <p class="section-sub"><em>More customization than any ordinary QR generator.</em></p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f1)" fill-opacity="0.1"/>
+                <path d="M1 24s7-14 23-14 23 14 23 14-7 14-23 14S1 24 1 24z" stroke="url(#f1)" stroke-width="2"/>
+                <circle cx="24" cy="24" r="5" stroke="url(#f1)" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3>Live Preview</h3>
+            <p>Every change — color, shape, logo, frame — updates the canvas instantly.</p>
+          </div>
+
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f2" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f2)" fill-opacity="0.1"/>
+                <circle cx="17" cy="17" r="6" stroke="url(#f2)" stroke-width="2"/>
+                <circle cx="31" cy="31" r="6" stroke="url(#f2)" stroke-width="2"/>
+                <path d="M23 17h8M17 23v8" stroke="url(#f2)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Gradient QR</h3>
+            <p>Linear and radial gradients with any colors for a truly unique look.</p>
+          </div>
+
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f3" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f3)" fill-opacity="0.1"/>
+                <rect x="14" y="14" width="20" height="20" rx="4" stroke="url(#f3)" stroke-width="2"/>
+                <circle cx="20" cy="20" r="2" fill="url(#f3)"/>
+                <path d="M16 28l5-5 4 4 3-3 4 4" stroke="url(#f3)" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Logo Support</h3>
+            <p>Upload PNG, SVG or JPG logos with rounded corners, shadows and borders.</p>
+          </div>
+
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f4" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f4)" fill-opacity="0.1"/>
+                <rect x="10" y="12" width="12" height="10" rx="2" stroke="url(#f4)" stroke-width="2"/>
+                <rect x="26" y="12" width="12" height="10" rx="2" stroke="url(#f4)" stroke-width="2"/>
+                <rect x="10" y="26" width="12" height="10" rx="2" stroke="url(#f4)" stroke-width="2"/>
+                <rect x="26" y="26" width="12" height="10" rx="2" stroke="url(#f4)" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3>QR Templates</h3>
+            <p>Business, restaurant, wedding, portfolio and more — one click apply.</p>
+          </div>
+
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f5" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f5)" fill-opacity="0.1"/>
+                <rect x="12" y="14" width="24" height="20" rx="4" stroke="url(#f5)" stroke-width="2"/>
+                <path d="M12 20h24" stroke="url(#f5)" stroke-width="2"/>
+                <circle cx="18" cy="17" r="1.2" fill="url(#f5)"/>
+                <circle cx="22" cy="17" r="1.2" fill="url(#f5)"/>
+              </svg>
+            </div>
+            <h3>Browser Processing</h3>
+            <p>No installs, no plugins. Pure HTML, CSS and JavaScript running locally.</p>
+          </div>
+
+          <div class="feature-card glass">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="f6" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#f6)" fill-opacity="0.1"/>
+                <rect x="16" y="20" width="16" height="14" rx="3" stroke="url(#f6)" stroke-width="2"/>
+                <path d="M20 20v-4a4 4 0 0 1 8 0v4" stroke="url(#f6)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="24" cy="27" r="2" fill="url(#f6)"/>
+              </svg>
+            </div>
+            <h3>Privacy First</h3>
+            <p>Your content, logos and presets never leave your device. Zero uploads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HOW IT WORKS
+         ============================================================ -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Simple Process</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-sub"><em>Four effortless steps to a beautiful QR code.</em></p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-bg-num">01</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 72 72" fill="none">
+                <defs><linearGradient id="s1" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <circle cx="36" cy="36" r="34" fill="url(#s1)" fill-opacity="0.08"/>
+                <rect x="20" y="22" width="32" height="28" rx="4" stroke="url(#s1)" stroke-width="2"/>
+                <path d="M28 32h16M28 40h10" stroke="url(#s1)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Enter Content</h3>
+            <p>Pick a content type and enter your URL, text, contact, or social handle.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-bg-num">02</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 72 72" fill="none">
+                <defs><linearGradient id="s2" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <circle cx="36" cy="36" r="34" fill="url(#s2)" fill-opacity="0.08"/>
+                <path d="M28 42c4-4 8-4 12 0s8 4 12 0" stroke="url(#s2)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                <circle cx="24" cy="26" r="2" fill="url(#s2)"/>
+                <circle cx="36" cy="26" r="2" fill="url(#s2)"/>
+                <circle cx="48" cy="26" r="2" fill="url(#s2)"/>
+              </svg>
+            </div>
+            <h3>Customize Design</h3>
+            <p>Colors, shapes, eyes, logo, frame, caption — make it truly yours.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-bg-num">03</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 72 72" fill="none">
+                <defs><linearGradient id="s3" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <circle cx="36" cy="36" r="34" fill="url(#s3)" fill-opacity="0.08"/>
+                <path d="M14 28V18h10M58 28V18H48M14 44v10h10M58 44v10H48" stroke="url(#s3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="26" y="26" width="20" height="20" rx="3" stroke="url(#s3)" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3>Test QR</h3>
+            <p>Our built-in scan test scores your code and suggests improvements.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-bg-num">04</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 72 72" fill="none">
+                <defs><linearGradient id="s4" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <circle cx="36" cy="36" r="34" fill="url(#s4)" fill-opacity="0.08"/>
+                <path d="M36 20v24M36 44l-6-6M36 44l6-6" stroke="url(#s4)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 50h28" stroke="url(#s4)" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Download</h3>
+            <p>Export as PNG, SVG, JPG, WEBP or PDF at up to Ultra HD resolution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ
+         ============================================================ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Questions</span>
+          <h2 class="section-title">Frequently Asked</h2>
+          <p class="section-sub"><em>Everything you might be wondering about.</em></p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item glass">
+            <button class="faq-question" type="button">
+              <span>Can I add my logo?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Upload any PNG, SVG or JPG logo. You can size, round, shadow and add a border to your logo — the QR stays scannable.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-question" type="button">
+              <span>Can I create gradient QR Codes?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Switch the color mode to Linear or Radial and pick two colors — the gradient flows across the QR modules live.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-question" type="button">
+              <span>Can I save my designs?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Save presets to your browser's local storage, export them as a JSON file, and import them later on any device.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-question" type="button">
+              <span>Will my data be uploaded?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>No. Everything happens inside your browser. Your content, logos and presets never leave your device.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-question" type="button">
+              <span>Can I export as SVG?</span>
+              <span class="faq-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Export as PNG, JPG, WEBP, SVG or PDF — at Standard, HD or Ultra HD resolution.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         OTHER TOOLS
+         ============================================================ -->
+    <section id="tools" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Explore More</span>
+          <h2 class="section-title">Other Tools</h2>
+          <p class="section-sub"><em>A complete suite of premium browser-based utilities.</em></p>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t1)" fill-opacity="0.08"/>
+                <rect x="12" y="12" width="10" height="10" rx="2" stroke="url(#t1)" stroke-width="2"/>
+                <rect x="26" y="12" width="10" height="10" rx="2" stroke="url(#t1)" stroke-width="2"/>
+                <rect x="12" y="26" width="10" height="10" rx="2" stroke="url(#t1)" stroke-width="2"/>
+                <rect x="26" y="26" width="4" height="4" rx="0.5" fill="url(#t1)"/>
+                <rect x="32" y="26" width="4" height="4" rx="0.5" fill="url(#t1)"/>
+                <rect x="26" y="32" width="4" height="4" rx="0.5" fill="url(#t1)"/>
+                <rect x="32" y="32" width="4" height="4" rx="0.5" fill="url(#t1)"/>
+              </svg>
+            </div>
+            <h4>QR Scanner</h4>
+            <p>Scan QR codes with your camera.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t2" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t2)" fill-opacity="0.08"/>
+                <rect x="12" y="14" width="24" height="20" rx="3" stroke="url(#t2)" stroke-width="2"/>
+                <path d="M18 20h12M18 24h12M18 28h8" stroke="url(#t2)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>QR Reader</h4>
+            <p>Read a QR from an image.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t3" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t3)" fill-opacity="0.08"/>
+                <path d="M12 16v16M16 16v16M22 16v16M26 16v16M32 16v16M36 16v16" stroke="url(#t3)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>Barcode Generator</h4>
+            <p>Create standard barcodes.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t4" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t4)" fill-opacity="0.08"/>
+                <path d="M16 12h10l6 6v18a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" stroke="url(#t4)" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="26" y="26" width="6" height="6" rx="1" fill="url(#t4)"/>
+                <rect x="32" y="32" width="4" height="4" rx="0.5" fill="url(#t4)"/>
+              </svg>
+            </div>
+            <h4>PDF QR Tool</h4>
+            <p>Add QR codes to PDFs.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t5" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t5)" fill-opacity="0.08"/>
+                <rect x="14" y="14" width="20" height="20" rx="3" stroke="url(#t5)" stroke-width="2"/>
+                <circle cx="20" cy="20" r="2" fill="url(#t5)"/>
+                <path d="M16 28l5-5 4 4 3-3 4 4" stroke="url(#t5)" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Image to QR</h4>
+            <p>Turn images into QR codes.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t6" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t6)" fill-opacity="0.08"/>
+                <path d="M12 20a16 16 0 0 1 24 0M12 28a16 16 0 0 0 24 0" stroke="url(#t6)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="2" fill="url(#t6)"/>
+              </svg>
+            </div>
+            <h4>WiFi QR Generator</h4>
+            <p>Share Wi-Fi with one scan.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t7" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t7)" fill-opacity="0.08"/>
+                <circle cx="24" cy="18" r="6" stroke="url(#t7)" stroke-width="2"/>
+                <path d="M14 36c0-5 5-8 10-8s10 3 10 8" stroke="url(#t7)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>vCard QR Generator</h4>
+            <p>Share your contact with a scan.</p>
+          </div>
+
+          <div class="tool-card glass">
+            <div class="tool-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs><linearGradient id="t8" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+                <rect width="48" height="48" rx="14" fill="url(#t8)" fill-opacity="0.08"/>
+                <circle cx="16" cy="16" r="3" fill="url(#t8)"/>
+                <circle cx="32" cy="16" r="3" fill="url(#t8)"/>
+                <circle cx="24" cy="32" r="3" fill="url(#t8)"/>
+                <path d="M19 16h10M17 19l6 10M31 19l-6 10" stroke="url(#t8)" stroke-width="2"/>
+              </svg>
+            </div>
+            <h4>Social QR Generator</h4>
+            <p>Create social profile QR codes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT
+         ============================================================ -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <span class="section-eyebrow">About CrafterTools</span>
+            <h2 class="section-title" style="text-align:left">Beautiful tools that respect your privacy.</h2>
+            <p class="about-text">
+              <em>CrafterTools is a modern, privacy-first toolkit for PDFs, images and QR codes.</em>
+              Everything runs inside your browser — your content never touches a server.
+              No accounts, no uploads, no tracking. Just fast, beautiful tools designed
+              with care and craftsmanship.
+            </p>
+            <div class="about-points">
+              <div class="about-point">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Zero server uploads</span>
+              </div>
+              <div class="about-point">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>No account required</span>
+              </div>
+              <div class="about-point">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Works offline after loading</span>
+              </div>
+              <div class="about-point">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Beautifully crafted UI</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-mark">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#4F46E5"/>
+                  </linearGradient>
+                </defs>
+                <rect width="40" height="40" rx="12" fill="url(#logoGrad2)"/>
+                <rect x="9" y="9" width="8" height="8" rx="1.5" fill="#fff" fill-opacity="0.95"/>
+                <rect x="23" y="9" width="8" height="8" rx="1.5" fill="#fff" fill-opacity="0.65"/>
+                <rect x="9" y="23" width="8" height="8" rx="1.5" fill="#fff" fill-opacity="0.65"/>
+                <rect x="23" y="23" width="4" height="4" rx="1" fill="#fff" fill-opacity="0.95"/>
+              </svg>
+            </span>
+            <span class="logo-text">Crafter<span>Tools</span></span>
+          </div>
+          <p class="footer-tagline">Design QR codes beautifully.</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h5>Product</h5>
+            <a href="#studio">QR Studio</a>
+            <a href="#templates">Templates</a>
+            <a href="#features">Features</a>
+          </div>
+          <div class="footer-col">
+            <h5>Company</h5>
+            <a href="about.html">About Us</a>
+            <a href="privacy-policy.html">Privacy</a>
+            <a href="term.html">Terms</a>
+          </div>
+          <div class="footer-col">
+            <h5>Support</h5>
+            <a href="#faq">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="contact.html">Help Center</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>© 2026 CrafterTools — Design QR Codes Beautifully.</p>
+        <p class="footer-privacy">Your files stay on your device.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       GENERATE ANIMATION OVERLAY
+       ============================================================ -->
+  <div id="generateOverlay" class="generate-overlay hidden">
+    <div class="generate-stage">
+      <div class="generate-particles" id="generateParticles"></div>
+
+      <div class="generate-qr-wrap">
+        <div class="generate-qr-glow"></div>
+        <canvas id="generateCanvas" width="260" height="260"></canvas>
+      </div>
+
+      <div class="progress-ring-wrap">
+        <svg class="progress-ring" width="140" height="140">
+          <circle class="ring-bg" cx="70" cy="70" r="60" stroke-width="6"/>
+          <circle class="ring-fill" id="ringFill" cx="70" cy="70" r="60" stroke-width="6"/>
+        </svg>
+        <div class="progress-text">
+          <span class="progress-percent" id="progressPercent">0%</span>
+          <span class="progress-label">Generating</span>
+        </div>
+      </div>
+
+      <p class="generate-status" id="generateStatus">Generating QR code…</p>
+    </div>
+  </div>
+
+  <!-- Success check -->
+  <div id="successCheck" class="success-check hidden">
+    <svg viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="30" fill="#10B981" fill-opacity="0.12"/>
+      <circle cx="32" cy="32" r="24" fill="#10B981"/>
+      <path d="M22 33l7 7 13-14" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Confetti layer -->
+  <div id="confettiLayer" class="confetti-layer hidden"></div>
+
+  <script src="qrcodecustomize.js"></script>
+</body>
+</html>
